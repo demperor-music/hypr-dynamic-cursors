@@ -13,6 +13,7 @@
 #include "mode/ModeStretch.hpp"
 #include "other/Shake.hpp"
 #include "other/PressTilt.hpp"
+#include "other/EdgeSquash.hpp"
 #include "highres.hpp"
 #include "morph/Morph.hpp"
 
@@ -100,6 +101,9 @@ class CDynamicCursors {
 
     // pointer-down perspective dip
     CPressTilt pressTilt;
+
+    // edge squash
+    CEdgeSquash edgeSquash;
 
     /* is set true if a genuine move is being performed, and will be reset to false after onCursorMoved */
     bool isMove = false;

@@ -41,6 +41,13 @@ CConfigHandler::CConfigHandler() {
     c_shakeLimit      = conf(NS("shake:limit"),            0.0f,                   "maximal magnification the cursor can reach");
     c_shakeTimeout    = conf(NS("shake:timeout"),          2000,                   "time in milliseconds the cursor will stay magnified after a shake has ended");
 
+    c_edgeEnabled        = conf(NS("edge_squash:enabled"),          true,           "squash the cursor when near screen edges");
+    c_edgeDistance       = conf(NS("edge_squash:distance"),         130,            "distance from a screen edge in pixels where the squash starts");
+    c_edgeStrength       = conf(NS("edge_squash:strength"),         1.0f,           "strength of the edge squash effect");
+    c_edgeCornerRadius   = conf(NS("edge_squash:corner_radius"),    60,             "distance from a corner in pixels where diagonal squashing starts");
+    c_edgeSpringStiffness = conf(NS("edge_squash:spring_stiffness"), 0.15f,          "spring stiffness of the edge squash bounce-back");
+    c_edgeSpringDamping  = conf(NS("edge_squash:spring_damping"),   0.7f,           "spring damping of the edge squash bounce-back");
+
     c_highresEnabled  = conf(NS("hyprcursor:enabled"),     true,                   "enable dedicated hyprcursor support");
     c_morphEnabled    = conf(NS("morph:enabled"),          false,                  "morph between server-side cursor shapes using SVG outlines");
     c_morphDuration   = conf(NS("morph:duration"),         300,                    "morph duration in milliseconds");
