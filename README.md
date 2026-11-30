@@ -1,4 +1,7 @@
 # hypr-dynamic-cursors
+
+> WARNING: This fork was made almost entirely with the assistance of AI. Expect issues. If you would like to see these effects, please refer to upstream and implement them yourself, or wait until I rebuild these from scratch once i have more free time from Flatpkg.
+
 This plugin makes your cursor more realistic by simulating how it would behave if it was an actual object being dragged across your screen. This means that your cursor can change based on how it is used, e.g. tilt in the direction you are moving or straight out rotate towards it.
 
 Why did I implement this again?
