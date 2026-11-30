@@ -22,6 +22,9 @@ This mode tries recreating the stretching and squishing that is done to moving o
 
 https://github.com/VirtCode/hypr-dynamic-cursors/assets/41426325/7b8289e7-9dd2-4b57-b406-4fa28779a260
 
+### edge squash
+The cursor squashes when it gets close to screen edges, like it's being pressed against them. It flattens perpendicular to the edge and stretches along it. In corners, it squashes diagonally. There's also some spring physics so it bounces back smoothly when you pull away. The effect works independently of the simulation modes above and is enabled by default.
+
 ### shake to find
 The plugin supports shake to find, akin to how KDE Plasma, MacOS, etc. do it. It can also be extensively configured and is enabled by default. It also supports using [hyprcursor](https://github.com/hyprwm/hyprcursor) for high resolution cursor images. The magnification can also be triggered as a dispatcher instead of on shake. If you only want shake to find, and no weird cursor behaviour, you can disable the above modes with the mode `none`.
 
@@ -70,6 +73,7 @@ This plugin is still very early in its development. There are also multiple thin
 - [X] hyprcursor magnified shape
 - [X] SVG cursor shape morphing
 - [X] pointer-down perspective dip
+- [X] edge squash effect
 
 If anything here sounds interesting to you, don't hesitate to contribute.
 
@@ -245,6 +249,28 @@ hl.config { plugin = { dynamic_cursors = {
         -- time window (ms) over which the speed is calculated
         -- higher values will make slow motions smoother but more delayed
         window = 100,
+    },
+
+    -- squash the cursor near screen edges, independently of the simulation mode
+    edge_squash = {
+
+        -- enables the edge squash effect
+        enabled = true,
+
+        -- distance from an edge in pixels where the effect starts
+        distance = 130,
+
+        -- strength of the squash effect (1.0 = full squash at the edge)
+        strength = 1.0,
+
+        -- distance from a corner in pixels where diagonal squashing starts
+        corner_radius = 60,
+
+        -- spring stiffness of the bounce-back (higher = faster)
+        spring_stiffness = 0.15,
+
+        -- spring damping of the bounce-back (higher = less oscillation)
+        spring_damping = 0.7,
     },
 
     -- configure shake to find

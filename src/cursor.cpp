@@ -516,6 +516,8 @@ void CDynamicCursors::onCursorMoved(Pointer::CPointerManager* pointers) {
 
         if (CONFIG(shakeEnabled))
             shake.warp(lastPos, pointers->m_pointerPos);
+
+        edgeSquash.warp(lastPos, pointers->m_pointerPos);
     }
 
     calculate(MOVE);
@@ -615,8 +617,21 @@ void CDynamicCursors::calculate(EModeUpdate type) {
     resultMode.press.angle    = pressValue * (CONFIG(pressAngle) * (std::numbers::pi / 180.0));
     resultMode.press.distance = CONFIG(pressDistance);
 
+    // the edge squash is independent of the selected movement mode
+    auto edgeResult = edgeSquash.update(Pointer::mgr()->m_pointerPos);
+
     auto result = resultMode;
     result.scale *= resultShake;
+
+    // combine the edge squash stretch with the movement mode's stretch
+    if (edgeResult.stretch.magnitude.x != 1.0 || edgeResult.stretch.magnitude.y != 1.0) {
+        if (result.stretch.magnitude.x == 1.0 && result.stretch.magnitude.y == 1.0)
+            result.stretch = edgeResult.stretch;
+        else {
+            result.stretch.magnitude.x *= edgeResult.stretch.magnitude.x;
+            result.stretch.magnitude.y *= edgeResult.stretch.magnitude.y;
+        }
+    }
 
     if (resultShown.hasDifference(&result, CONFIG(threshold) * (std::numbers::pi / 180.0), 0.01, 0.01, 0.002)) {
         resultShown = result;

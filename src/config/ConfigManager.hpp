@@ -37,6 +37,13 @@ class CConfigHandler {
     SP<CFloatValue> c_shakeLimit;
     SP<CIntValue>   c_shakeTimeout;
 
+    SP<CBoolValue>  c_edgeEnabled;
+    SP<CIntValue>   c_edgeDistance;
+    SP<CFloatValue> c_edgeStrength;
+    SP<CIntValue>   c_edgeCornerRadius;
+    SP<CFloatValue> c_edgeSpringStiffness;
+    SP<CFloatValue> c_edgeSpringDamping;
+
     SP<CBoolValue>   c_highresEnabled;
     SP<CBoolValue>   c_morphEnabled;
     SP<CIntValue>    c_morphDuration;
